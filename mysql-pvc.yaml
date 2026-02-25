@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+  finalizers:
+  - kubernetes.io/pvc-protection
+  name: mysql-pvc
+  namespace: default
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard
+  volumeMode: Filesystem
+  volumeName: pvc-f69f084d-02d7-4d68-b133-9941a36a8914

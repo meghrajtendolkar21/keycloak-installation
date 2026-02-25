@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+  name: mysql
+  namespace: default
+spec:
+  clusterIP: 10.107.79.101
+  clusterIPs:
+  - 10.107.79.101
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - port: 3306
+    protocol: TCP
+    targetPort: 3306
+  selector:
+    app: mysql
+  sessionAffinity: None
+  type: ClusterIP
